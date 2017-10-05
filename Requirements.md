@@ -1,4 +1,3 @@
-# Requirements
 In order to collect data from the DecaWave EVB1000 system the following are required:
 * four DecaWaveEVB1000 acting as **anchors**;
 * one or more DecaWaveEVB1000 acting as **tags**;
