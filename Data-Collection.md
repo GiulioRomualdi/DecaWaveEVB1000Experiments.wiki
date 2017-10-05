@@ -12,7 +12,6 @@ In the following it is supposed that [this version](https://github.com/GiulioRom
          * for the anchor A2 use `a2a_anch_2`.
       * `<serial_port>` is the the path of the serial port, .e.g. COM1 in Windows systems, /dev/ttyACM0 in *nix systems;  
    > On some Windows systems you may need to run the script as an Administrator to execute it succesfully.  
-
    > On *nix systems you may need to add your user to the group that owns the device file (e.g. /dev/ttyACM0) to 
      execute the script succesfully. However you can always run the script as a super user like
      ```
