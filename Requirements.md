@@ -1,6 +1,6 @@
 # Requirements
 In order to collect autoranging, ranges or trilateration data the following _things_ are necessary:
-* five or more DecaWaveEVB1000, four of these will be used as **anchors **and the others are used as a **tag**;
+* five or more DecaWaveEVB1000, four of these will be used as **anchors** and the others are used as a **tag**;
 * Computers;
 * Software depending on the type of the experiment:
   * The _autoranging_ results can be collected with the [3D Viewer](https://github.com/xEnVrE/DecaWaveEVB1000Viewer);
