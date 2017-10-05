@@ -1,4 +1,4 @@
-# Materials
+# Requirements
 In order to collect autoranging, ranges or trilateration data the following _things_ are necessary:
 * five or more DecaWaveEVB1000, four of these will be used as **anchors **and the others are used as a **tag**;
 * Computers;
