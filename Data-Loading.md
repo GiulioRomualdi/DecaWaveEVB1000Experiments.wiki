@@ -1,4 +1,3 @@
-# How to load data
 ## How to prepare the directory
 Prepare a directory for the experiment that contains the following files:
 * `*_tpr.csv`: files produced by the 3D Viewer that contains the x, y and z position of the Tag during a trilateration experiment
