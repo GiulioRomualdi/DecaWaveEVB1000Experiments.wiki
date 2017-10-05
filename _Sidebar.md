@@ -1,4 +1,8 @@
 # Contents
 [[Requirements]]
 
-[[Data-Collection]]
+[[Data Collection]]
+
+[[Data Loading]]
+
+[[Data visualization on Matlab]]
