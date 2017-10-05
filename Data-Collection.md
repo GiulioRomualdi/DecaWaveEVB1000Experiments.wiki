@@ -10,7 +10,7 @@ In the following it is supposed that [this version](https://github.com/GiulioRom
          * for the anchor A0 use `a2a_anch_0`;
          * for the anchor A1 use `a2a_anch_1`;
          * for the anchor A2 use `a2a_anch_2`.
-      * `<serial_port>` is the the path of the serial port, .e.g. COM1 in Windows systems, /dev/ttyACM0 in *nix systems;  
+      * `<serial_port>` is the the path of the serial port, .e.g. COM1 on Windows systems, /dev/ttyACM0 on *nix systems;  
    > On some Windows systems you may need to run the script as an Administrator to execute it succesfully.  
    > On *nix systems you may need to add your user to the group that owns the device file (e.g. /dev/ttyACM0) to 
      execute the script succesfully. However you can always run the script as a super user like
@@ -57,7 +57,7 @@ It is supposed that the autoranging procedure completed succesfully.
       * `filename` is the name of the output file. The following convention is recommended:
          * for a generic trilateration experiment use any name , e.g `trilat_0`;
          * to collect ranges between anchors using the Tag Over Anchor procedure (refer to the work done by Federica Fioretti) use `a2a_tag_i` where `i` is the index, counting from 0, of the anchor over which the tag is placed.
-      * `<serial_port>` is the the path of the serial port, .e.g. COM1 in Windows systems, /dev/ttyACM0 in *nix systems;
+      * `<serial_port>` is the the path of the serial port, .e.g. COM1 on Windows systems, /dev/ttyACM0 on *nix systems;
 
 2. To stop data collection simply stop the script.
 
