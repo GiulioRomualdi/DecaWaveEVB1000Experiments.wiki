@@ -7,4 +7,4 @@
 
 [[Data Loading]]
 
-[[Data visualization on Matlab]]
+[[Data visualization on MATLAB]]
