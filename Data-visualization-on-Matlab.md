@@ -1,4 +1,3 @@
-# Data visualization on Matlab
 In this section the procedure necessary to shown the data collected is explained.
 
 ## How to plot the autoranging ranges
