@@ -21,7 +21,7 @@ In the following it is supposed that [this version](https://github.com/GiulioRom
 2. Once the script has been launched it is possible to switch on the anchors by connecting their USB OTG port to the computer(s). It is important to run the script **before** switching on the anchor in order not to miss any range.  
 Please note that the anchors can be switched on in **any** order. However any tag should be switched on **only after** the autoranging procedure is started;
 
-3. When the autoranging procedure si completed it is possible to stop the script. The autoranging procedure is completed when each LCD display shows the text _Autoranging End_.
+3. When the autoranging procedure is completed it is possible to stop the script. The autoranging procedure is completed when each LCD display shows the text _Autoranging End_.
 
 ## How to collect the position of the anchors using the 3D Viewer
 It is possible to collect the position of the anchors directly from the 3D Viewer. These positions are the results of the algebraic algorithm applied to the mean ranges between the anchors collected during the autoranging procedure.
