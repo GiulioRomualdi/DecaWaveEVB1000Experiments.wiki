@@ -1,35 +1,37 @@
-## How to evaluate the anchor position from ranges
+## How to evaluate the position of the anchors from autoranging data
 Run the following command
 ```
 anchor_position = eval_anch_pos(autoranging)
 ```
 where:
-* `autoranging`: is the struct presented here (TODO)
-* `anchor_position`: is a struct that contains the cartesian position of the anchors and it is organized as follows:
-  * `joined`: (if present) is a matrix that contains the anchor position evaluated from the ranges collected using the **anchors** measurements;
-  * `tag`: (if present) is a matrix that contains the anchor position evaluated from the ranges collected using the **tag** measurements;
-  * `laser`: (if present) is a matrix that contains the anchor position evaluated from the ranges collected using the **laser** measurements.
+* `autoranging`: is the struct containing the [autoranging data](Data-loading-on-MATLAB#how-to-load-autoranging-data)
 
-## How to evaluate the anchor position from ranges
+The `anchor_position` struct will contain the following fields
+  * `joined`: (if `autoranging.joined` is present) is a matrix containing the position of the anchors evaluated from the ranges collected during the autoranging procedure;
+  * `tag`: (if `autoranging.tag` is present) is a matrix containing the position of the anchors evaluated from the ranges collected using the _Tag Over Anchor_ procedure;
+  * `laser`: (if `autoranging.laser` is present) is a matrix containing the position of the anchors evaluated from the ranges measured manually using a laser distance measurer.
+
+## How to evaluate the trilateration from the ranges collected during a trilateration experiment
 Run the following command
 ```
-trilateration = trilateration_all_types(path_ranges, anchor_position)
+trilateration = trilateration_all_types(path, anchor_position)
 ```
 where:
-* `path_ranges`: is the struct presented here (TODO)
-* `anchor_position`: is the struct presented here (TODO)
-* `trilateration`: is a struct that contains the cartesian position of the tag and it is organized as follows:
-   * `joined`: (if present) struct that contains the results of trilateration evaluated using the anchor position obtained by the ranges measured by the anchors;
-   * `tag`: (if present) struct that contains the results of trilateration evaluated using the anchor position obtained by the ranges measured by the tag;
-   * `laser`: (if present) struct that contains the results of trilateration evaluated using the anchor position obtained by the ranges measured with the laser.  
+* `path`: is the struct containing the [ranges between the tag and all the anchors](Data-loading-on-MATLAB#how-to-load-the-ranges-between-the-tag-and-all-the-anchors-collected-during-a-trilateration-experiment)
+* `anchor_position`: is the struct containing the [position of the anchors](Data-processing-on-MATLAB#how-to-evaluate-the-position-of-the-anchors-from-autoranging-data)
 
-   Every filed above contains:
-     * `dw`: struct that contains the results of trilateration evaluated using the standard DecaWave trilateration algorithm;
-     * `algebraic`: struct that contains the results of trilateration evaluated using the an algebraic trilateration algorithm;
-     * `dw_cycle`: struct that contains the results of trilateration evaluated using a modified DecaWave trilateration algorithm.  
+The `trilateration` struct will contain the following fields:
+   * `joined`: (if `anchor_position.joined` is present) is a struct that contains the results of trilateration evaluated using the position of the anchors `anchor_position.joined`;
+   * `tag`: (if `anchor_position.tag` is present) is a struct that contains the results of trilateration evaluated using the position of the anchors `anchor_position.tag`;
+   * `laser`: (if `anchor_position.laser` is present) is a struct that contains the results of trilateration evaluated using the position of the anchors `anchor_position.laser`.
 
-   Every filed above contains:
-     * `x`: _x_ component of the path;
-     * `y`: _y_ component of the path;
-     * `z`: _z_ component of the path.
+   Each of the fields above contains the following fields:
+     * `dw`: is a struct containing the results of the trilateration performed with the DecaWave algorithm;
+     * `dw_cycle`: is a struct containing the results of the trilateration performed with a modified DecaWave algorithm;
+     * `algebraic`: is a struct containing the results of the trilateration performed with the algebraic algorithm.
+
+      Each of the fields above contains the following fields:
+       * `x`: _x_ components of the path;
+       * `y`: _y_ components of the path;
+       * `z`: _z_ components of the path.
 	
