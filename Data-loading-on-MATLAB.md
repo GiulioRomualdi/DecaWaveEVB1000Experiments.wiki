@@ -50,7 +50,7 @@ The `autoranging` struct will contain the following fields (in addition to the f
    * `tag`: measures collected using the _Tag Over Anchor_ procedure
 
 ### Add manual measurements taken using a laser distance measurer to the `autoranging` struct
-In order to [compare the autoranging data with the manual measurements]() it is required to add
+In order to [compare the autoranging data with the manual measurements](Data-visualization-on-MATLAB##how-to-make-an-histogram-of-the-ranges-between-the-anchors) it is required to add
 the manual measurements in the `autoranging` struct previously filled with some autoranging data.
 
 1. Prepare a matlab function file `laser_data.m`
