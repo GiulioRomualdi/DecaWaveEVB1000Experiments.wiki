@@ -7,7 +7,7 @@ init
 ```
 ## How to load autoranging data
 
-### Load all the ranges between anchors recorded by the anchors
+### Load all the ranges between anchors recorded by the anchors during the autoranging procedure
 1. Prepare a directory `$AUTORNG_PATH` with files of the form `a2a_anch_i.csv` [collected](Data-collection#how-to-collect-ranges-during-the-autoranging-procedure) during the autoranging procedure
 
 2. Change directory to `$AUTORNG_PATH` within MATLAB
