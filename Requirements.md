@@ -8,5 +8,5 @@ In order to **collect** data from the DecaWave EVB1000 system the following are 
   *  position of the anchors, position/estimate of a tag can be collected using the [3D Viewer](https://github.com/xEnVrE/DecaWaveEVB1000Viewer).
 
 In order to **load**, **process** and **plot** data the following are required:
-* MATLAB
-* A set of MATLAB [scripts](https://github.com/GiulioRomualdi/DecaWaveEVB1000Experiments/archive/master.zip)
+* MATLAB;
+* A set of MATLAB [scripts](https://github.com/GiulioRomualdi/DecaWaveEVB1000Experiments/archive/master.zip).
