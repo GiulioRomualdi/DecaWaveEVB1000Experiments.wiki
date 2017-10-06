@@ -27,6 +27,7 @@ The `autoranging` struct will contain the following fields (in addition to the f
 * `rij`: range between the anchor i and the anchor j
    * `ai`: measures collected during the autoranging procedure **evaluated by the anchor Ai**;
    * `aj`: measures collected during the autoranging procedure **evaluated by the anchor Aj**.
+   * `joined`: all the measures collected during the autoranging procedure, i.e. `ai` U `aj`
 
 ### Load all the ranges between anchors recorded using the _Tag Over Anchor_ procedure
 1. Prepare a directory `$AUTORNG_PATH` with files of the form `tag_anch_i.csv` [collected](Data-collection#how-to-collect-ranges-during-a-trilateration-experiment) during the autoranging procedure
