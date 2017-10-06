@@ -15,7 +15,7 @@ where `autoranging` is the struct containing the [autoranging data](Data-loading
      * `plane_height` is the height of the common plane where the anchor A0, A1 and A2 are placed;
      * `title` is the title of the plot;
 
-   > the matrix `anchors_cartesian` can be provided using the [position of the anchors saved with the 3D Viewer](Data-Collection#how-to-collect-the-position-of-the-anchors-using-the-3d-viewer) **or** the [position of the anchors obtained in postprocessing](Data-processing-on-MATLAB#how-to-evaluate-the-position-of-the-anchors-from-autoranging-data) from the ranges collected during the autoranging.
+   > the matrix `anchors_cartesian` can be provided using the [position of the anchors saved with the 3D Viewer](Data-loading-on-MATLAB#how-to-load-the-position-of-the-anchors-collected-using-the-3d-viewer) **or** the [position of the anchors obtained in postprocessing](Data-processing-on-MATLAB#how-to-evaluate-the-position-of-the-anchors-from-autoranging-data) from the ranges collected during the autoranging.
 
    Example:
    ```Matlab
