@@ -56,7 +56,7 @@ It is supposed that the autoranging procedure completed succesfully.
       * `read_from_serial.py` is a Python script ([download here](https://github.com/GiulioRomualdi/DecaWaveEVB1000Experiments/blob/master/data_acquisition/read_from_serial.py))
       * `filename` is the name of the output file. The following convention is recommended:
          * for a generic trilateration experiment use any name , e.g `trilat_0`;
-         * to collect ranges between anchors using the Tag Over Anchor procedure (refer to the work done by Federica Fioretti) use `a2a_tag_i` where `i` is the index, counting from 0, of the anchor over which the tag is placed.
+         * to collect ranges between anchors using the Tag Over Anchor procedure use `a2a_tag_i` where `i` is the index, counting from 0, of the anchor over which the tag is placed.
       * `<serial_port>` is the the path of the serial port, .e.g. COM1 on Windows systems, /dev/ttyACM0 on *nix systems;
 
 2. To stop data collection simply stop the script.
