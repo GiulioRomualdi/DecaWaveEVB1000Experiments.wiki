@@ -1,59 +1,163 @@
-In this section the procedure necessary to shown the data collected is explained.
-
-## How to plot the autoranging ranges
-Call `plot_a2a_histograms(autoranging);` function  
-where `autoranging` is the struct presented [here](Data-Loading#load-data)
-
-## How to plot the 3D Path
-In order to plot the 3D Path the following instruction must be run  
-In order to draw the ground plane and the the anchors call
+## How to make an histogram of the ranges between the anchors
+Run
 ```Matlab
-draw_world(anchor_position, plane_height, Title);
+plot_a2a_histograms(autoranging)
+```
+where `autoranging` is the struct containing the [autoranging data](Data-loading-on-MATLAB#how-to-load-autoranging-data).
+
+## How to make a 3D plot of a path
+1. Draw the ground plane and the anchors using
+   ```Matlab
+   draw_world(anchor_cartesian, plane_height, title);
+   ```
+   where
+     * `anchors_cartesian` is a 3 x 4 matrix containing the cartesian coordinates of the anchors;
+     * `plane_height` is the height of the common plane where the anchor A0, A1 and A2 are placed;
+     * `title` is the title of the plot;
+
+   > the matrix `anchors_cartesian` can be provided using the [position of the anchors saved with the 3D Viewer](Data-Collection#how-to-collect-the-position-of-the-anchors-using-the-3d-viewer) **or** the [position of the anchors obtained in postprocessing](Data-processing-on-MATLAB#how-to-evaluate-the-position-of-the-anchors-from-autoranging-data) from the ranges collected during the autoranging.
+
+   Example:
+   ```Matlab
+   % use position of anchors from 3D Viewer
+   % suppose there is a file of the form dd_mm_yy_tag_i_apr.csv in the working directory
+   coords = load_anchor_position()
+
+   % draw ground plane and anchors
+   draw_world(coords, plane_height, 'anchors from 3D Viewer');
+   ```
+   Example:
+   ```Matlab
+   % use position of anchors obtained in postprocessing
+   % suppose the struct autoranging is available
+   coords = eval_anch_pos(autoranging)
+
+   % draw ground plane and anchors
+   % use coords.joined for example
+   draw_world(coords.joined, plane_height, 'anchors obtained in postprocessing');
+   ```
+     
+2. Draw a 3D path using
+   ```
+   plot_path(x, y, z, plane_height, skip_samples, legend)
+   ```
+   where
+      * `x`, `y` and `z` are vector of coordinates of the path;
+      * `plane_height` is the height of the common plane where the anchor A0, A1 and A2 are placed;
+      * `skip_samples` indicates that the first `skip_samples` samples of `x`, `y` and `z` will be discarded. `skip_samples = 1` means no skipping;
+      * `legend` is the text associated to the path in the legend.
+
+   > `plot_path` can be called several times to superimpose paths.
+
+   Example:
+   ```Matlab
+   % choose the title
+   title = 'Trilateration from 3D Viewer';
+
+   % set the plane height
+   plane_height = 1.0;
+
+   % obtain anchor_cartesian somehow
+
+   % draw groud plane and anchors
+   draw_world(anchor_cartesian, plane_height, title);
+
+   % load trilateration data obtained from 3D Viewer
+   % suppose there are files of the form dd_mm_yy_tag_i_tpr.csv in the working directory
+   trilateration = load_data_paths_trilateration()
+   
+   % cycle through the paths of all the tags
+   for tag_id = fields(trilateration)'
+     plot_path(trilateration.(tag_id{:}).x,...
+               trilateration.(tag_id{:}).y,...
+               trilateration.(tag_id{:}).z,...
+               plane_height, 1, tag_id{:});
+   end
+   ```
+
+   Example:
+   ```Matlab
+   % choose the title
+   title = 'Trilateration obtained in postprocessing';
+
+   % set the plane height
+   plane_height = 1.0;
+
+   % use position of anchors obtained in postprocessing
+   % suppose the struct autoranging is available
+   anch_coords = eval_anch_pos(autoranging)
+
+   % draw groud plane and anchors
+   draw_world(anch_coords.joined, plane_height, title);
+
+   % use trilateration data obtained in postprocessing
+   % suppose path.csv is a file containing ranges
+   path = load_data_path_ranges('path.csv');
+   trilat = trilateration_all_types(path, anch_coords);
+   
+   % compare trilateration obtained with DecaWave and DecaWave Cycle algorithms
+   plot_path(trilat.joined.dw.x,
+             trilat.joined.dw.y,
+             trilat.joined.dw.z,
+             plane_height, 1, 'DecaWave');
+
+   plot_path(trilat.joined.dw_cycle.x,
+             trilat.joined.dw_cycle.y,
+             trilat.joined.dw_cycle.z,
+             plane_height, 1, 'DecaWave Cycle');
+   ```
+   
+## Plot cartesian components separately
+Cartesian components of a path can be plotted separately using
+```Matlab
+plot_component(data, skip_samples, title, y_axis_label, legend)
 ```
 where:
-  * `anchor_position` is the matrix that contains the Cartesian position of the anchors;
-  * `plane_height` height of the common plane between the anchor AO, A1 and A2;
-  * `Title` string of the Title.
-
-The following command draw the 3D path 
-```
-plot_path(x, y, z, plane_height, skip_frames, Legend)
-```
-where:
-  * `plane_height` height of the common plane between the anchor AO, A1 and A2;
-  * `skip_frames` number of the frame that will no be drawn.
-
-An example is shown:
-```Matlab
-Title = 'Trilateration comparison using autoranging';
-plane_height = 1.9;
-draw_world(anchor_position, plane_height, Title);
-for tag_id = fields(trilateration)'
-    plot_path(trilateration.(tag_id{:}).x,...
-              trilateration.(tag_id{:}).y,...
-              trilateration.(tag_id{:}).z,...
-              plane_height, 1, tag_id{:});
-end
-```
-## Plot Cartesian Component
-Each Cartesian component can be plotted using 
-```Matlab
-plot_component(data, skip_frames, Title, y_axis_label, Legend)
-```
-where:
-  * `data` is the vector of the interesting Cartesian component;
-  * `skip_frames` number of the frame that will no be drawn;
-  * `Title` is the Title of the figure;
+  * `data` is the vector containing the samples of the component of interest;
+  * `skip_samples` indicates that the first `skip_samples` samples of `x`, `y` and `z` will be discarded. `skip_samples = 1` means no skipping;
+  * `title` is the title of the figure;
   * `y_axis_label` is the label printed on the y axis;
-  * `Legend` is the legend associated to the data.
+  * `legend` is the text associated to the signal in the legend.
 
-In the following example the _x_ component of the trilateration experiment of the Tag 0 and Tag 1 is shown
+Example
 ```Matlab
-component = 'x';
+
+% load trilateration data obtained from 3D Viewer
+% suppose there are files of the form dd_mm_yy_tag_i_tpr.csv in the working directory
+trilat = load_data_paths_trilateration()
+
+% generate a figure
 figure;
+
+% retain all the plots
 hold on;
-plot_component(trilateration.tag_0.(component), 1, ...
-    'Trilateration coordinates', component, 'Tag 0')
-plot_component(trilateration.tag_1.(component), 1, ...
-    'Trilateration coordinates', component, 'Tag 1')
+
+% plot the x component of the path executed by the tag #0
+plot_component(trilateration.tag_0.x, 1, '', 'x', 'Tag 0')
+
+% plot the x component of the path executed by the tag #1
+plot_component(trilateration.tag_1.x, 1, '', 'x', 'Tag 1')
+```
+
+Example
+```Matlab
+
+% use position of anchors obtained in postprocessing
+% suppose the struct autoranging is available
+anch_coords = eval_anch_pos(autoranging)
+
+% use trilateration data obtained in postprocessing
+% suppose path.csv is a file containing ranges
+path = load_data_path_ranges('path.csv');
+trilat = trilateration_all_types(path, anch_coords);
+
+% generate a figure
+figure;
+
+% retain all the plots
+hold on;
+
+% compare the z components obtained using DecaWave and DecaWave Cycle algorithms
+plot_component(trilat.joined.dw.z, 1, '', 'z', 'DecaWave');
+plot_component(trilat.joined.dw_cycle.z, 1, '', 'z', 'DecaWave Cycle');
 ```
