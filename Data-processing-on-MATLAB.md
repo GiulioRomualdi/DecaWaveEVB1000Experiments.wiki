@@ -25,13 +25,13 @@ The `trilateration` struct will contain the following fields:
    * `tag`: (if `anchor_position.tag` is present) is a struct that contains the results of trilateration evaluated using the position of the anchors `anchor_position.tag`;
    * `laser`: (if `anchor_position.laser` is present) is a struct that contains the results of trilateration evaluated using the position of the anchors `anchor_position.laser`.
 
-   Each of the fields above contains the following fields:
-     * `dw`: is a struct containing the results of the trilateration performed with the DecaWave algorithm;
-     * `dw_cycle`: is a struct containing the results of the trilateration performed with a modified DecaWave algorithm;
-     * `algebraic`: is a struct containing the results of the trilateration performed with the algebraic algorithm.
+Each of the fields above contains the following fields:
+   * `dw`: is a struct containing the results of the trilateration performed with the DecaWave algorithm;
+   * `dw_cycle`: is a struct containing the results of the trilateration performed with a modified DecaWave algorithm;
+   * `algebraic`: is a struct containing the results of the trilateration performed with the algebraic algorithm.
 
-      Each of the fields above contains the following fields:
-       * `x`: _x_ components of the path;
-       * `y`: _y_ components of the path;
-       * `z`: _z_ components of the path.
+Each of the fields above contains the following fields:
+   * `x`: _x_ components of the path;
+   * `y`: _y_ components of the path;
+   * `z`: _z_ components of the path.
 	
