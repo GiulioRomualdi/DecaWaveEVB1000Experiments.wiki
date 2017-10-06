@@ -3,8 +3,8 @@
 
 [[Requirements]]
 
-[[Data Collection]]
+[[Data collection]]
 
-[[Data Loading]]
+[[Data loading on MATLAB]]
 
 [[Data visualization on MATLAB]]
