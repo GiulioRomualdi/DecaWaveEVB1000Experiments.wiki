@@ -80,8 +80,7 @@ The `autoranging` struct will contain the following fields (in addition to the f
    * `laser`: measures collected using a laser distance measurer
 
 ## How to load the ranges between the tag and all the anchors collected during a trilateration experiment
-1. Prepare a directory `$TAG_RNG_PATH` with a file of the form `dd_mm_yy_tag_i_apr.csv' containing _Anchor Positions Reports_ [collected
-with the 3D Viewer](Data-collection)
+1. Prepare a directory `$TAG_RNG_PATH` with a file [generated during the trilateration experiment](Data-collection)
 
 2. Change directory to `$TAG_RNG_PATH` within MATLAB
 
@@ -89,7 +88,7 @@ with the 3D Viewer](Data-collection)
 ```Matlab
 path = load_data_path_ranges(<path_filename>);   
 ```
-where `<path_filename>` is the file [generated during the trilateration experiment](Data-collection)
+where `<path_filename>` is the filename
 
 The struct `path` will contain the following fields
 * `r0`: range between the tag and the anchor 0;
