@@ -30,7 +30,7 @@ It is possible to collect the position of the anchors directly from the 3D Viewe
 
 2. If not switched on yet, turn on any tag by connecting its USB OTG (TODO: in the future the STM32F407 serial will be used) port to the computer;
 
-3. Run the [3D Viewer](#) application (TODO: insert instruction on how to run the viewer);
+3. Run the [3D Viewer](https://github.com/xEnVrE/DecaWaveEVB1000Viewer) application;
 
 4. Set the height of the common plane where the anchors A0, A1 and A2 are placed in the text box
 _Plane height (m):_ and press _Set_;
@@ -67,7 +67,7 @@ It is supposed that the autoranging procedure completed succesfully.
 
 1. If not switched on yet, turn on the tag by connecting its USB OTG (TODO: in the future the STM32F407 serial will be used) port to the computer;
 
-2. Run the [3D Viewer](#) application (TODO: insert instruction on how to run the viewer);
+2. Run the [3D Viewer](https://github.com/xEnVrE/DecaWaveEVB1000Viewer) application;
 
 3. Set the height of the common plane where the anchors A0, A1 and A2 are placed in the text box
 _Plane height (m):_ and press _Set_;
