@@ -8,9 +8,9 @@ init
 ## How to load autoranging data
 
 ### Load all the ranges between anchors recorded by the anchors during the autoranging procedure
-1. Prepare a directory `$AUTORNG_PATH` with files of the form `a2a_anch_i.csv` [collected](Data-collection#how-to-collect-ranges-during-the-autoranging-procedure) during the autoranging procedure
+1. Prepare a directory `$AUTORNG_PATH` with files of the form `a2a_anch_i.csv` [collected](Data-collection#how-to-collect-ranges-during-the-autoranging-procedure) during the autoranging procedure;
 
-2. Change directory to `$AUTORNG_PATH` within MATLAB
+2. Change directory to `$AUTORNG_PATH` within MATLAB;
 
 3. Create an empty struct named `autoranging` 
 ```Matlab
@@ -26,13 +26,13 @@ autoranging = load_data_autoranging('a2a_anch_', autoranging);
 The `autoranging` struct will contain the following fields (in addition to the fields already contained in the struct)
 * `rij`: range between the anchor i and the anchor j
    * `ai`: measures collected during the autoranging procedure **evaluated by the anchor Ai**;
-   * `aj`: measures collected during the autoranging procedure **evaluated by the anchor Aj**.
-   * `joined`: all the measures collected during the autoranging procedure, i.e. `ai` U `aj`
+   * `aj`: measures collected during the autoranging procedure **evaluated by the anchor Aj**;
+   * `joined`: all the measures collected during the autoranging procedure, i.e. `ai` U `aj`.
 
 ### Load all the ranges between anchors recorded using the _Tag Over Anchor_ procedure
-1. Prepare a directory `$AUTORNG_PATH` with files of the form `tag_anch_i.csv` [collected](Data-collection#how-to-collect-ranges-during-a-trilateration-experiment) during the autoranging procedure
+1. Prepare a directory `$AUTORNG_PATH` with files of the form `tag_anch_i.csv` [collected](Data-collection#how-to-collect-ranges-during-a-trilateration-experiment) during the autoranging procedure;
 
-2. Change directory to `$AUTORNG_PATH` within MATLAB
+2. Change directory to `$AUTORNG_PATH` within MATLAB;
 
 3. Create an empty struct named `autoranging` 
 ```Matlab
@@ -47,7 +47,7 @@ autoranging = load_data_autoranging('a2a_tag_', autoranging);
 
 The `autoranging` struct will contain the following fields (in addition to the fields already contained in the struct)
 * `rij`: range between the anchor i and the anchor j
-   * `tag`: measures collected using the _Tag Over Anchor_ procedure.
+   * `tag`: measures collected using the _Tag Over Anchor_ procedure
 
 ### Add manual measurements taken using a laser distance measurer to the `autoranging` struct
 In order to [compare the autoranging data with the manual measurements]() it is required to add
@@ -68,8 +68,8 @@ the manual measurements in the `autoranging` struct previously filled with some 
   ```
   where
   * `<plane_height>` is the height of the common plane where the anchors A0, A1 and A2 are placed;
-  * `<A3_height>` is the height of the off-plane anchor
-  * `<rij>` are the measured ranges
+  * `<A3_height>` is the height of the off-plane anchor;
+  * `<rij>` are the measured ranges.
 
 2. Run
 ```
@@ -81,9 +81,9 @@ The `autoranging` struct will contain the following fields (in addition to the f
    * `laser`: measures collected using a laser distance measurer
 
 ## How to load the ranges between the tag and all the anchors collected during a trilateration experiment
-1. Prepare a directory `$TAG_RNG_PATH` with a file [generated during the trilateration experiment](Data-collection#how-to-collect-ranges-during-a-trilateration-experiment)
+1. Prepare a directory `$TAG_RNG_PATH` with a file [generated during the trilateration experiment](Data-collection#how-to-collect-ranges-during-a-trilateration-experiment);
 
-2. Change directory to `$TAG_RNG_PATH` within MATLAB
+2. Change directory to `$TAG_RNG_PATH` within MATLAB;
 
 3. To load the ranges run
 ```Matlab
@@ -100,9 +100,9 @@ The struct `path` will contain the following fields
 
 ## How to load the position of the anchors collected using the 3D Viewer
 1. Prepare a directory `$ANCH_POS_PATH` with a file of the form `dd_mm_yy_tag_i_apr.csv` containing _Anchor Positions Reports_ [collected
-with the 3D Viewer](Data-collection#how-to-collect-the-position-of-the-anchors-using-the-3d-viewer)
+with the 3D Viewer](Data-collection#how-to-collect-the-position-of-the-anchors-using-the-3d-viewer);
 
-2. Change directory to `$ANCH_POS_PATH` within MATLAB
+2. Change directory to `$ANCH_POS_PATH` within MATLAB;
 
 3. To load the position of the anchors run
 ```Matlab
@@ -113,7 +113,7 @@ anchor_cartesian = load_anchor_position()
 
 ## How to load the trilateration collected using the 3D Viewer
 1. Prepare a directory `$TRILAT_PATH` with files of the form `dd_mm_yy_tag_i_tpr.csv` containing _Tag Positions Reports_ [collected
-with the 3D Viewer](Data-collection#how-to-collect-the-tag-positionestimate-using-the-3d-viewer)
+with the 3D Viewer](Data-collection#how-to-collect-the-tag-positionestimate-using-the-3d-viewer);
 
 > **Only one file** per tag ID can be present in `$TRILAT_PATH`
 
@@ -124,6 +124,6 @@ trilateration = load_data_paths_trilateration()
 
 The `trilateration` struct will contain the following fields
 * `tag_i`: where i is the tag id, counting from 0
-   * `x`: the x coordinate
-   * `y`: the y coordinate
-   * `z`: the z coordinate
+   * `x`: the x coordinate;
+   * `y`: the y coordinate;
+   * `z`: the z coordinate.
