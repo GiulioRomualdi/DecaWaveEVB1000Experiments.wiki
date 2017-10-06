@@ -4,15 +4,15 @@ In the following it is assumed that the scripts have been downloaded and extract
 To start processing data
 
 1. Change directory to `$SCRIPTS_HOME` within MATLAB and run
-```Matlab
-init
-```
+   ```Matlab
+   init
+   ```
 
 2. Change directory to `$SCRIPTS_HOME/trilateration` and run
-```Matlab
-compile
-```
-in order to compile the trilateration algorithms written in C.
+   ```Matlab
+   compile
+   ```
+   in order to compile the trilateration algorithms written in C.
 
 ## How to evaluate the position of the anchors from autoranging data
 Run the following command
