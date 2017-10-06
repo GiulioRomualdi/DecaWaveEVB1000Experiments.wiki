@@ -111,10 +111,10 @@ anchor_cartesian = load_anchor_position()
 `anchor_cartesian` is 3 x 4 matrix containing the cartesian position of the four anchors.
 
 ## How to load the trilateration collected using the 3D Viewer
-1. Prepare a directory `TRILAT_PATH` with files of the form `dd_mm_yy_tag_i_tpr.csv` containing _Tag Positions Reports_ [collected
+1. Prepare a directory `$TRILAT_PATH` with files of the form `dd_mm_yy_tag_i_tpr.csv` containing _Tag Positions Reports_ [collected
 with the 3D Viewer](Data-collection#how-to-collect-the-tag-positionestimate-using-the-3d-viewer)
 
-> **Only one file** per tag ID can be present in $TRILAT_PATH$
+> **Only one file** per tag ID can be present in `$TRILAT_PATH`
 
 2. To load the trilateration data of all the tags run
 ```Matlab
