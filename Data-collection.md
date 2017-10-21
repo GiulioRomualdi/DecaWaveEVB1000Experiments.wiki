@@ -42,12 +42,18 @@ The autorangign procedure is finished when on the dispay of each anchor the text
 
 6. When the collection is done the software can be stopped by pressing `Ctrl-C` on the keyboard.  
 
-Data received from the serial port will be saved in `$COLLECTOR` as CSV files. Files are opened in append mode.
+Data received from the serial port will be saved in `$COLLECTOR` as CSV files. Files are opened in append mode. 
+ 
 File names depends on `<message_type>`. All types except `autorng` determine a file name
 ```
-tag_<device_ID>_DD_MM_YYYY_<message_type>.csv
+tag_<device_ID>_DD_MM_YYYY_<message_type_code>.csv
    
 ```
+where <message_type_code> is
+   * `trr`, i.e. tag ranges report, for `ranging` messages;
+   * `tpr`, i.e. tag position report, for `trilat` messages;
+   * `apr`, i.e. anchor positions report, for `anchor pos` messages.  
+ 
 When the type is `autorng` instead the file name is
 ```
 a2a_anch_<device_ID>.csv
