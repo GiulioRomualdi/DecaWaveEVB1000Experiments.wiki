@@ -25,7 +25,7 @@ The autorangign procedure is finished when on the dispay of each anchor the text
      sudo python collector.py
      ```
 4. Connect one or more EVB1000 devices using the USB OTG VCP port.
-5. For every device detected[link]() by the software a progress meter will appear
+5. For every device detected by the software a progress meter will appear
    ```
    (<message_type>) <device_type> <device_ID> <num_msg> msg [<rate> msg/s]
    ```
