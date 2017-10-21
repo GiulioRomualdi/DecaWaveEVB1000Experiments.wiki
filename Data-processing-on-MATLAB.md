@@ -24,7 +24,6 @@ where:
 
 The `anchor_position` struct will contain the following fields
   * `joined`: (if `autoranging.joined` is present) is a matrix containing the position of the anchors evaluated from the ranges collected during the autoranging procedure;
-  * `tag`: (if `autoranging.tag` is present) is a matrix containing the position of the anchors evaluated from the ranges collected using the _Tag Over Anchor_ procedure;
   * `laser`: (if `autoranging.laser` is present) is a matrix containing the position of the anchors evaluated from the ranges measured manually using a laser distance measurer.
 
 ## How to evaluate the trilateration from the ranges collected during a trilateration experiment
@@ -38,7 +37,6 @@ where:
 
 The `trilateration` struct will contain the following fields:
    * `joined`: (if `anchor_position.joined` is present) is a struct that contains the results of trilateration evaluated using the position of the anchors `anchor_position.joined`;
-   * `tag`: (if `anchor_position.tag` is present) is a struct that contains the results of trilateration evaluated using the position of the anchors `anchor_position.tag`;
    * `laser`: (if `anchor_position.laser` is present) is a struct that contains the results of trilateration evaluated using the position of the anchors `anchor_position.laser`.
 
 Each of the fields above contains the following fields:
