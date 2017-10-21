@@ -12,7 +12,7 @@ The autorangign procedure is finished when on the dispay of each anchor the text
 
 ## How to collect measurements during an experiment
 
-1. Download the DecaWave EVB1000 Collector as explained in [requirements]();
+1. Download the DecaWave EVB1000 Collector and **configure** it as explained in [requirements]();
 2. Move in the path `$COLLECTOR` where the zip containing the sofware was extracted;
 3. Execute the following command
    ```
