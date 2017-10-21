@@ -154,9 +154,6 @@ trilat = trilateration_all_types(path, anch_coords);
 % generate a figure
 figure;
 
-% retain all the plots
-hold on;
-
 % compare the z components obtained using DecaWave and DecaWave Cycle algorithms
 plot_component(trilat.joined.dw.z, 1, '', 'z', 'DecaWave');
 plot_component(trilat.joined.dw_cycle.z, 1, '', 'z', 'DecaWave Cycle');
