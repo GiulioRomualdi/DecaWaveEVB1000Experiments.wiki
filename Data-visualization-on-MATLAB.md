@@ -129,9 +129,6 @@ trilat = load_data_paths_trilateration()
 % generate a figure
 figure;
 
-% retain all the plots
-hold on;
-
 % plot the x component of the path executed by the tag #0
 plot_component(trilateration.tag_0.x, 1, '', 'x', 'Tag 0')
 
