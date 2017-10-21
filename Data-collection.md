@@ -30,15 +30,15 @@ The autorangign procedure is finished when on the dispay of each anchor the text
    (<message_type>) <device_type> <device_ID> <num_msg> msg [<rate> msg/s]
    ```
    where
-      * `<message_type>` can be
-         * `autorng`, i.e., an anchor in autoranging mode is sending ranges to other anchors;
-	 * `ranging`, i.e., a tag is sending ranges relative to the anchors;
-	 * `trilat`, i.e., a tag is sending the result of the trilateration;
-	 * `anchor pos`, i.e., a tag is sending the position of the anchors.
-      * `<device_type>` can be `tag` or `anchor`;
-      * `<device_ID>` is the ID of the device as set using the micro switches on the PCB;
-      * `<num_msg>` the total number of messages received;
-      * `<rate>` the estimated rate of reception.
+   * `<message_type>` can be
+      * `autorng`, i.e., an anchor in autoranging mode is sending ranges to other anchors;
+      * `ranging`, i.e., a tag is sending ranges relative to the anchors;
+      * `trilat`, i.e., a tag is sending the result of the trilateration;
+      * `anchor pos`, i.e., a tag is sending the position of the anchors.
+   * `<device_type>` can be `tag` or `anchor`;
+   * `<device_ID>` is the ID of the device as set using the micro switches on the PCB;
+   * `<num_msg>` the total number of messages received;
+   * `<rate>` the estimated rate of reception.
 
 6. When the collection is done the software can be stopped by pressing `Ctrl-C` on the keyboard.  
 
