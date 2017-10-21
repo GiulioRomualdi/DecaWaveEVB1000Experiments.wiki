@@ -2,10 +2,11 @@ In order to **collect** data from the DecaWave EVB1000 system the following are 
 * four DecaWaveEVB1000 acting as **anchors**;
 * one or more DecaWaveEVB1000 acting as **tags**;
 * computer(s) with USB port(s);
-* several sw applications depending on the type of data to be collected:
-  * ranges between the anchors recorded by the anchors during the autoranging procedure can be collected using [this](https://raw.githubusercontent.com/GiulioRomualdi/DecaWaveEVB1000Experiments/master/data_acquisition/read_from_serial.py) Python script;
-  * ranges between the tag and the anchors can be collected during a trilateration experiment using the same script as above or the Simulink based ICARO III software;
-  *  position of the anchors, position/estimate of a tag can be collected using the [3D Viewer](https://github.com/xEnVrE/DecaWaveEVB1000Viewer).
+* the data collection software [DecaWave EVB1000 Collector](https://github.com/xEnVrE/DecaWaveEVB1000Collector).  
+
+In order to see **online** the results of the trilateration evaluated **online** by a tag use the [DecaWave EVB1000 Viewer](https://github.com/xEnVrE/DecaWaveEVB1000Viewer).
+
+**Please read the README on the pages of the Collector and of the Viewer in order to configure them properly.**
 
 In order to **load**, **process** and **plot** data the following are required:
 * MATLAB;
