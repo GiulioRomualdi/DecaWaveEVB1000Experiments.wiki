@@ -15,16 +15,16 @@ where `autoranging` is the struct containing the [autoranging data](Data-loading
      * `plane_height` is the height of the common plane where the anchor A0, A1 and A2 are placed;
      * `title` is the title of the plot;
 
-   > the matrix `anchors_cartesian` can be provided using the [position of the anchors saved with the 3D Viewer](Data-loading-on-MATLAB#how-to-load-the-position-of-the-anchors-collected-using-the-3d-viewer) **or** the [position of the anchors obtained in postprocessing](Data-processing-on-MATLAB#how-to-evaluate-the-position-of-the-anchors-from-autoranging-data) from the ranges collected during the autoranging.
+   > the matrix `anchors_cartesian` can be provided using the [position of the anchors saved with the DecaWave EVB1000 Collector software](Data-loading-on-MATLAB#how-to-load-the-position-of-the-anchors-collected-during-a-trilateration-experiment) **or** the [position of the anchors obtained in postprocessing](Data-processing-on-MATLAB#how-to-evaluate-the-position-of-the-anchors-from-autoranging-data) from the ranges collected during the autoranging.
 
    Example:
    ```Matlab
-   % use position of anchors from 3D Viewer
-   % suppose there is a file of the form dd_mm_yy_tag_i_apr.csv in the working directory
+   % use position of anchors from Collector
+   % suppose there is a file of the form tag_<device_ID>_DD_MM_YYYY_apr.csv in the working directory
    coords = load_anchor_position()
 
    % draw ground plane and anchors
-   draw_world(coords, plane_height, 'anchors from 3D Viewer');
+   draw_world(coords, plane_height, 'anchors from Collector');
    ```
    Example:
    ```Matlab
@@ -52,7 +52,7 @@ where `autoranging` is the struct containing the [autoranging data](Data-loading
    Example:
    ```Matlab
    % choose the title
-   title = 'Trilateration from 3D Viewer';
+   title = 'Trilateration from Collector';
 
    % set the plane height
    plane_height = 1.0;
@@ -62,8 +62,8 @@ where `autoranging` is the struct containing the [autoranging data](Data-loading
    % draw groud plane and anchors
    draw_world(anchor_cartesian, plane_height, title);
 
-   % load trilateration data obtained from 3D Viewer
-   % suppose there are files of the form dd_mm_yy_tag_i_tpr.csv in the working directory
+   % load trilateration data obtained from DecaWave EVB1000 Collector
+   % suppose there are files of the form tag_<device_ID>_DD_MM_YYYY_tpr.csv in the working directory
    trilateration = load_data_paths_trilateration()
    
    % cycle through the paths of all the tags
@@ -122,8 +122,8 @@ where:
 Example
 ```Matlab
 
-% load trilateration data obtained from 3D Viewer
-% suppose there are files of the form dd_mm_yy_tag_i_tpr.csv in the working directory
+% load trilateration data obtained from DecaWave EVB1000 Collector
+% suppose there are files of the form tag_<device_ID>_DD_MM_YYYY_tpr.csv in the working directory
 trilat = load_data_paths_trilateration()
 
 % generate a figure
