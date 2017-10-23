@@ -20,7 +20,7 @@ autoranging = struct();
 
 4. Load the data
 ```Matlab
-autoranging = load_data_autoranging('a2a_anch_', autoranging);
+autoranging = load_data_anch_autoranging('a2a_anch_', autoranging);
 ```
 
 The `autoranging` struct will contain the following fields (in addition to the fields already contained in the struct)
