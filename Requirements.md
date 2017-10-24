@@ -10,4 +10,4 @@ In order to see **online** the results of the trilateration evaluated **online**
 
 In order to **load**, **process** and **plot** data the following are required:
 * MATLAB;
-* A set of MATLAB [scripts](https://github.com/GiulioRomualdi/DecaWaveEVB1000Experiments/archive/master.zip).
+* A set of MATLAB [scripts](https://github.com/GiulioRomualdi/DecaWaveEVB1000Experiments/archive/release.zip).
