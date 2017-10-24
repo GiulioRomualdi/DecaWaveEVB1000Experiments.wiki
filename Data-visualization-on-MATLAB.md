@@ -96,14 +96,14 @@ where `autoranging` is the struct containing the [autoranging data](Data-loading
    trilat = trilateration_all_types(path, anch_coords);
    
    % compare trilateration obtained with DecaWave and DecaWave Cycle algorithms
-   plot_path(trilat.joined.dw.x,
-             trilat.joined.dw.y,
-             trilat.joined.dw.z,
+   plot_path(trilat.joined.dw.x,...
+             trilat.joined.dw.y,...
+             trilat.joined.dw.z,...
              plane_height, 1, 'DecaWave');
 
-   plot_path(trilat.joined.dw_cycle.x,
-             trilat.joined.dw_cycle.y,
-             trilat.joined.dw_cycle.z,
+   plot_path(trilat.joined.dw_cycle.x,...
+             trilat.joined.dw_cycle.y,...
+             trilat.joined.dw_cycle.z,...
              plane_height, 1, 'DecaWave Cycle');
    ```
    
