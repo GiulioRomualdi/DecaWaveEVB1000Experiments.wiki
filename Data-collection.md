@@ -1,5 +1,3 @@
-In the following it is supposed that [this version](https://github.com/GiulioRomualdi/DecaWaveEVB1000/releases/tag/v1.0) of the DecaWaveEVB1000 firmware is used.
-
 ## Brief FAQ
 ### Is it necessary to turn on the devices following a specific order?  
 As regards the **anchors** they can be turned on in **any** order. However any tag should be switched on **only after** the autoranging procedure is started.
