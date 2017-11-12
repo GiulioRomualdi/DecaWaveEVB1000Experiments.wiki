@@ -3,8 +3,9 @@ Run
 ```Matlab
 plot_a2a_histograms(autoranging)
 ```
-where `autoranging` is the struct containing the [autoranging data](Data-loading-on-MATLAB#how-to-load-autoranging-data).
-
+where `autoranging` is the struct containing the [autoranging data](Data-loading-on-MATLAB#how-to-load-autoranging-data).  
+An example of the output is shown below
+[[figures/a2a_histograms.png]]
 ## How to make a 3D plot of a path
 1. Draw the ground plane and the anchors using
    ```Matlab
@@ -36,7 +37,6 @@ where `autoranging` is the struct containing the [autoranging data](Data-loading
    % use coords.joined for example
    draw_world(coords.joined, plane_height, 'anchors obtained in postprocessing');
    ```
-     
 2. Draw a 3D path using
    ```
    plot_path(x, y, z, plane_height, skip_samples, legend)
@@ -52,7 +52,7 @@ where `autoranging` is the struct containing the [autoranging data](Data-loading
    Example:
    ```Matlab
    % choose the title
-   title = 'Trilateration from Collector';
+   title = 'Trilateration comparison using autoranging';
 
    % set the plane height
    plane_height = 1.0;
@@ -74,7 +74,8 @@ where `autoranging` is the struct containing the [autoranging data](Data-loading
                plane_height, 1, tag_id{:});
    end
    ```
-
+   An example of the output is shown below
+   [[figures/two_tags_3d.png]] 
    Example:
    ```Matlab
    % choose the title
@@ -106,7 +107,8 @@ where `autoranging` is the struct containing the [autoranging data](Data-loading
              trilat.joined.dw_cycle.z,...
              plane_height, 1, 'DecaWave Cycle');
    ```
-   
+   An example of the output is shown below
+   [[figures/dw_dwc_3d.png]] 
 ## Plot cartesian components separately
 Cartesian components of a path can be plotted separately using
 ```Matlab
@@ -135,6 +137,8 @@ plot_component(trilateration.tag_0.x, 1, '', 'x', 'Tag 0')
 % plot the x component of the path executed by the tag #1
 plot_component(trilateration.tag_1.x, 1, '', 'x', 'Tag 1')
 ```
+An example of the output is shown below
+[[figures/components_x_two_tags.png]] 
 
 Example
 ```Matlab
@@ -151,7 +155,11 @@ trilat = trilateration_all_types(path, anch_coords);
 % generate a figure
 figure;
 
-% compare the z components obtained using DecaWave and DecaWave Cycle algorithms
-plot_component(trilat.joined.dw.z, 1, '', 'z', 'DecaWave');
-plot_component(trilat.joined.dw_cycle.z, 1, '', 'z', 'DecaWave Cycle');
+% compare the x components obtained using DecaWave, DecaWave Cycle and Algebraic algorithms
+plot_component(trilat.joined.dw.x, 1, '', 'x', 'dw');
+plot_component(trilat.joined.algebraic.x, 1, '', 'x', 'algebraic');
+plot_component(trilat.joined.dw_cycle.x, 1, '', 'x', 'dw cycle');
 ```
+An example of the output is shown below
+[[figures/components_x.png]] 
+
