@@ -8,7 +8,7 @@ As regards the **anchors** they can be turned on in **any** order. However any t
 The autoranging procedure is started for sure when on the display of each anchor the text **Autoranging** is shown. Note that if you are going to collect the ranges between the anchors during the autoranging procedure it is better to start the data collection software **before** turning on the anchors to avoid data loss.
 
 ### How can I know if the autoranging procedure is finished?
-The autorangign procedure is finished when on the dispay of each anchor the text **Autoranging End** is shown.
+The autoranging procedure is finished when on the dispay of each anchor the text **Autoranging End** is shown.
 
 ## How to collect measurements during an experiment
 
